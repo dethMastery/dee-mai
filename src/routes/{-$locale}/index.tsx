@@ -1,3 +1,4 @@
+import { LocalizedLink } from '#/components/localized-link'
 import { createFileRoute } from '@tanstack/react-router'
 
 import { useIntlayer } from 'react-intlayer'
@@ -19,9 +20,12 @@ function Home() {
 
       {/* Button Container */}
       <div className="flex flex-col justify-center items-center text-center">
-        <button className="bg-ctp-sapphire hover:opacity-60 px-6 py-4 rounded hover:scale-95 hover:cursor-pointer">
+        <LocalizedLink
+          to="/random"
+          className="bg-ctp-sapphire hover:opacity-60 px-6 py-4 rounded hover:scale-95 hover:cursor-pointer"
+        >
           {content.heading.button}
-        </button>
+        </LocalizedLink>
       </div>
     </div>
   )

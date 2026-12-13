@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as OgImageRouteImport } from './routes/og-image'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125RandomRouteImport } from './routes/{-$locale}/random'
 
 const OgImageRoute = OgImageRouteImport.update({
   id: '/og-image',
@@ -30,28 +31,42 @@ const Char123LocaleChar125IndexRoute =
     path: '/',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125RandomRoute =
+  Char123LocaleChar125RandomRouteImport.update({
+    id: '/random',
+    path: '/random',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/og-image': typeof OgImageRoute
+  '/{-$locale}/random': typeof Char123LocaleChar125RandomRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesByTo {
   '/og-image': typeof OgImageRoute
+  '/{-$locale}/random': typeof Char123LocaleChar125RandomRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/og-image': typeof OgImageRoute
+  '/{-$locale}/random': typeof Char123LocaleChar125RandomRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/{-$locale}' | '/og-image' | '/{-$locale}/'
+  fullPaths: '/{-$locale}' | '/og-image' | '/{-$locale}/random' | '/{-$locale}/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/og-image' | '/{-$locale}'
-  id: '__root__' | '/{-$locale}' | '/og-image' | '/{-$locale}/'
+  to: '/og-image' | '/{-$locale}/random' | '/{-$locale}'
+  id:
+    | '__root__'
+    | '/{-$locale}'
+    | '/og-image'
+    | '/{-$locale}/random'
+    | '/{-$locale}/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,15 +97,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/random': {
+      id: '/{-$locale}/random'
+      path: '/random'
+      fullPath: '/{-$locale}/random'
+      preLoaderRoute: typeof Char123LocaleChar125RandomRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
   }
 }
 
 interface Char123LocaleChar125RouteRouteChildren {
+  Char123LocaleChar125RandomRoute: typeof Char123LocaleChar125RandomRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
+    Char123LocaleChar125RandomRoute: Char123LocaleChar125RandomRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   }
 

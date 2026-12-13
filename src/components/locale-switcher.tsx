@@ -18,7 +18,7 @@ export const LocaleSwitcher: FC = () => {
   const pathWithoutLocale = getPathWithoutLocale(pathname)
 
   return (
-    <ol className="flex justify-end px-4 w-full">
+    <ol className="flex justify-end px-2 md:px-4 w-full">
       {availableLocales.map((localeEl) => {
         if (localeEl !== locale) {
           return (
