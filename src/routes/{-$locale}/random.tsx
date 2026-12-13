@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { useEffect, useState } from 'react'
+import { useIntlayer } from 'react-intlayer'
 
 import { choices } from '#/modules/dbs/choices/provider'
 import { type iChoice } from '#/modules/interfaces/choice'
-import { useIntlayer } from 'react-intlayer'
 
 export const Route = createFileRoute('/{-$locale}/random')({
   component: RouteComponent,
