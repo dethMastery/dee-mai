@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { useEffect, useState } from 'react'
-import { useIntlayer } from 'react-intlayer'
+import { useEffect, useRef, useState } from 'react'
+import { useIntlayer, useLocale } from 'react-intlayer'
 
 import { choices } from '#/modules/dbs/choices/provider'
-import { type iChoice } from '#/modules/interfaces/choice'
+import type { iChoice } from '#/modules/interfaces/choice'
 
 export const Route = createFileRoute('/{-$locale}/random')({
   component: RouteComponent,
@@ -12,33 +12,41 @@ export const Route = createFileRoute('/{-$locale}/random')({
 
 function RouteComponent() {
   const content = useIntlayer('random')
+  const { locale } = useLocale()
+  const lang = locale === 'th' ? 'th' : 'en'
+  const altLang = lang === 'th' ? 'en' : 'th'
 
   const [choice, setChoice] = useState<iChoice>()
-  const [randomState, setRandomState] = useState<Boolean>(false)
+  const [randomState, setRandomState] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const handleChoice = () => {
     setChoice(choices[Math.floor(Math.random() * choices.length)])
   }
 
   const handleRandom = () => {
-    let i = 0
+    if (timerRef.current) clearTimeout(timerRef.current)
     setRandomState(true)
 
-    let x = setInterval(() => {
-      if (i < 10) {
-        handleChoice()
-        i++
-      }
-
-      if (i === 10) {
-        clearInterval(x)
+    const totalSteps = 16
+    const step = (i: number) => {
+      handleChoice()
+      if (i >= totalSteps) {
         setRandomState(false)
+        timerRef.current = null
+        return
       }
-    }, 500)
+      timerRef.current = setTimeout(() => step(i + 1), 50 + i * i * 2)
+    }
+
+    step(0)
   }
 
   useEffect(() => {
     handleRandom()
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
   }, [])
 
   return (
@@ -46,11 +54,9 @@ function RouteComponent() {
       <div
         className={`flex flex-col justify-center items-center gap-4 px-2 border-2 border-solid rounded-xl w-[20rem] md:w-120 aspect-[1.64/1] text-center ${randomState ? 'border-ctp-text' : choice === undefined ? 'border-ctp-text' : choice.isPositive ? 'border-ctp-green' : 'border-ctp-red'}`}
       >
-        <h1 className="font-bold text-4xl">
-          {choice?.text[content.answer.value as 'th' | 'en'] as string}
-        </h1>
+        <h1 className="font-bold text-4xl">{choice?.text[lang]}</h1>
         <p className="opacity-60 text-ctp-subtext text-xl">
-          {choice?.text[content.answer.value === 'th' ? 'en' : 'th'] as string}
+          {choice?.text[altLang]}
         </p>
       </div>
       <button

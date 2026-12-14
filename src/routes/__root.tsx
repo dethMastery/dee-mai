@@ -26,7 +26,17 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
+        name: 'theme-color',
+        content: '#181926',
+      },
+      {
         title: 'ดีไหม | DeeMai',
+      },
+      // PWA Config
+      { name: 'theme-color', content: '#232634' },
+      {
+        name: 'description',
+        content: 'ไม่รู้อะไร ก็แค่ตั้งคำถามแล้วสุ่มเอาก็พอแล้วป่ะ',
       },
       // Open Graph
       { property: 'og:title', content: 'ดีไหม | DeeMai' },
@@ -51,6 +61,29 @@ export const Route = createRootRoute({
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'shortcut icon',
+        href: '/favicon.png',
+        type: 'image/png',
+      },
+      {
+        rel: 'mask-icon',
+        href: '/favicon.png',
+        color: '#181926',
+      },
+      {
+        rel: 'manifest',
+        href: '/manifest.webmanifest',
+      },
+      {
+        rel: 'apple-touch-icon',
+        href: '/favicon.png',
+      },
+      {
+        rel: 'apple-touch-icon',
+        href: '/favicon.png',
+        sizes: '640x640',
       },
     ],
   }),
